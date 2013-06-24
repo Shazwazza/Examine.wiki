@@ -8,7 +8,7 @@ An _Index_ is the repository that stores searchable data, generally Examine uses
 
 ##The 3 basic parts
 
-Examine is made up of 3 basic parts:_Indexers_, _Searchers_ and _Index Sets_. Each one of these components requires exactly 1 of the other components, there is a _1 to 1 to 1 ratio_ between these objects. For example, each Index Set will have an associated Indexer and Searcher.
+Examine is made up of 3 basic parts: _Indexers_ , _Searchers_ and _Index Sets_. Each one of these components requires exactly 1 of the other components, there is a _1 to 1 to 1 ratio_ between these objects. For example, each Index Set will have an associated Indexer and Searcher.
 
 ##Indexer
 
