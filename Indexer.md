@@ -39,7 +39,6 @@ You can use this implementation to index data from a specified data source so al
 
 Once you've created your indexer implementation you'll need to add it to config:
 
-```xml
 	<Examine>
 		<providers>
 			<ExamineIndexProviders>
@@ -47,4 +46,3 @@ Once you've created your indexer implementation you'll need to add it to config:
       		</ExamineIndexProviders>
 		</providers>    
 	</Examine>
-```
