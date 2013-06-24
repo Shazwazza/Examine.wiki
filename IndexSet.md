@@ -6,7 +6,7 @@ Index sets can also specify what data to store. This is done by filters by inclu
 
 ##Config
 
-```cs
+```xml
   <ExamineLuceneIndexSets>
     <IndexSet SetName="myIndexSet" IndexPath="~/App_Data/myIndexSet" />
   </ExamineLuceneIndexSets>

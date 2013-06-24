@@ -40,10 +40,11 @@ You can use this implementation to index data from a specified data source so al
 Once you've created your indexer implementation you'll need to add it to config:
 
 ```xml
-<Examine>
-      <providers>
-        <add name="myIndexer" type="Examine.LuceneEngine.Providers.SimpleDataIndexer, Examine" dataService="Examine.Web.Demo.TableDirectReaderDataService, Examine.Web.Demo" indexTypes="TestType" />
-      </providers>
-    </ExamineIndexProviders>
-</Examine>
+	<Examine>
+		<providers>
+			<ExamineIndexProviders>
+        		<add name="myIndexer" type="Examine.LuceneEngine.Providers.SimpleDataIndexer, Examine" dataService="Examine.Web.Demo.TableDirectReaderDataService, Examine.Web.Demo" indexTypes="TestType" />
+      		</ExamineIndexProviders>
+		</providers>    
+	</Examine>
 ```
