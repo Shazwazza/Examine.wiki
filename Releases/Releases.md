@@ -11,6 +11,6 @@ This version contains a bug fix for the multi-index searcher and a new overloade
 
 ## Downloads
 
-Click the following link, then select file -> download from the Google drive menu
+[Examine binaries](https://dl.dropboxusercontent.com/u/47577000/ExamineDownloads/Examine.1.5.2.zip)
 
-[Examine web application demo for custom db indexing](https://docs.google.com/file/d/0B19O9f4FhQuAYmNQLUpMVldZaE0/edit?usp=sharing)
+[Examine web application demo for custom db indexing](https://dl.dropboxusercontent.com/u/47577000/ExamineDownloads/ExamineWebDemo.1.5.2.zip)
