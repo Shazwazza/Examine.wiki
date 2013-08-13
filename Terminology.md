@@ -4,7 +4,7 @@ _Describes the different terms/names used throughout Examine_
 
 ##Index
 
-An _Index_ is the repository that stores searchable data, generally Examine uses Lucene as it's index repository but if you really wanted it is possible to use any repository, though this would require writing a lot of code.
+An _Index_ is the repository that stores searchable data, generally Examine uses Lucene as its index repository but if you really wanted it is possible to use any repository, though this would require writing a lot of code.
 
 ##The 3 basic parts
 
