@@ -11,4 +11,6 @@ This version contains a bug fix for the multi-index searcher and a new overloade
 
 ## Downloads
 
+Click the following link, then select file -> download from the Google drive menu
+
 [Examine web application demo for custom db indexing](https://docs.google.com/file/d/0B19O9f4FhQuAYmNQLUpMVldZaE0/edit?usp=sharing)
