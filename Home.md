@@ -11,5 +11,5 @@ Examine allows you to index and search data easily and wraps the Lucene.Net inde
 * [ExamineManager](wiki/ExamineManager)
 * [Fluent Search API](wiki/FluentSearchApi)
 * [Support for faceted search](wiki/Facets)
-* [Examine with Azure](wiki/ExamineWithAzure)
+* [Examine with Azure](wiki/Examine-with-Azure-Websites)
 * _For *UmbracoExamine* documentation see [url:http://our.umbraco.org/documentation/Reference/Searching/Examine/]_
