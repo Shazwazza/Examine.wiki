@@ -1,5 +1,7 @@
 #Using Examine on Azure Websites (WAWS)
 
+*NOTE: If you are using Azure VMs (not WAWS), then Examine/Lucene will work like any other server.*
+
 First, in order to support Lucene on WAWS you need to know that WAWS using a shared centralized storage setup which means that when you read/write files it's not reading/writing directly to the local storage of the web server. This means you can run into latency issues if you have an active index.
 
 There's essentially three options to overcome this:
