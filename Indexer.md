@@ -1,6 +1,6 @@
 #Creating an Indexer
 
-*[What is an indexer?](Terminology.md)*
+*[What is an indexer?](Terminology)*
 
 The standard approach to creating a custom indexer provider is to inherit from the 
 
