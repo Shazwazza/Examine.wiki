@@ -25,6 +25,8 @@ Which can then be joined together using:
 
 `And`, `Or`, `Not`
 
+See [Grouped Operations docs](Grouped-Operations) for details on the `Grouped` methods
+
 ##ISearchCriteria
 The ISearchCriteria interface is the real workhorse of the API, it’s the first interface you start with, and it’s the last interface you deal with. In fact, ISearchCriteria implements IQuery, meaning that all the query operations start here.
 
