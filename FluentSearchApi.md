@@ -1,6 +1,6 @@
 #Fluent Search API
 
-Examine offers a fluent (chainable) search API which aims to make constructing complex searches simple. The underlying API is determined by the provider implementation, with Examine just exposing the appropriate methods.
+Examine offers a fluent search API which aims to make constructing complex searches simple. The underlying API is determined by the provider implementation, with Examine just exposing the appropriate methods.
 
 An example of the fluent API in action is as follows:
 ```cs
@@ -14,6 +14,16 @@ IBooleanOperation query = sc.NodeName("Examine").And().Range("createdDate",
 // prepares the query to be handled by the searcher
 IEnumerable<SearchResult> results = ExamineManager.Instance.Search(query.Compile()); 
 ```
+
+##Methods
+
+The fluent API has the following methods:
+
+`Id`, `NodeName`, `NodeTypeAlias`, `ParentId`, `Field`, `Range`, `GroupedAnd`, `GroupedOr`, `GroupedNot`
+
+Which can then be joined together using:
+
+`And`, `Or`, `Not`
 
 ##ISearchCriteria
 The ISearchCriteria interface is the real workhorse of the API, it’s the first interface you start with, and it’s the last interface you deal with. In fact, ISearchCriteria implements IQuery, meaning that all the query operations start here.
@@ -33,29 +43,7 @@ What we’re doing here is requesting that our BaseSearchProvider creates an ins
 This data can/ should be then used by the search method to return what’s required.
 
 ##IQuery
-The IQuery interface is really the heart of the fluent API, it’s what you use to construct the search for your site. Since Examine is designed to be technology agnostic the methods which are exposed via IQuery are fairly generic. A lot of the concepts are borrowed from Lucene.Net, but they are fairly generic and should be viable for any searcher.
-
-The IQuery API exposes the following methods:
-
-* IBooleanOperation Id(int id);
-* IBooleanOperation NodeName(string nodeName);
-* IBooleanOperation NodeName(IExamineValue nodeName);
-* IBooleanOperation NodeTypeAlias(string nodeTypeAlias);
-* IBooleanOperation NodeTypeAlias(IExamineValue nodeTypeAlias);
-* IBooleanOperation ParentId(int id);
-* IBooleanOperation Field(string fieldName, string fieldValue);
-* IBooleanOperation Field(string fieldName, IExamineValue fieldValue);
-* IBooleanOperation MultipleFields(IEnumerable<string> fieldNames, string fieldValue);
-* IBooleanOperation MultipleFields(IEnumerable<string> fieldNames, IExamineValue fieldValue);
-* IBooleanOperation Range(string fieldName, DateTime start, DateTime end);
-* IBooleanOperation Range(string fieldName, DateTime start, DateTime end, bool includeLower, bool includeUpper);
-* IBooleanOperation Range(string fieldName, int start, int end);
-* IBooleanOperation Range(string fieldName, int start, int end, bool includeLower, bool includeUpper);
-* IBooleanOperation Range(string fieldName, string start, string end);
-* IBooleanOperation Range(string fieldName, string start, string end, bool includeLower, bool includeUpper);
-As you can see all the methods within the IQuery interface return an IBooleanOperator, this is how the fluent API works!
-
-Hopefully it’s fairly obvious what each of the methods are, but the one you’re most likely to use is Field. Field allows you to specify any field in your index, and then provide a word to lookup within that field.
+The IQuery interface is really the heart of the fluent API, it’s what you use to construct the search for your site. Since Examine is designed to be technology agnostic the methods which are exposed via IQuery are fairly generic. A lot of the concepts are borrowed from Lucene.Net, but they are fairly generic and should be viable for any searcher. IQuery contains the non-boolean methods listed above.
 
 ##IExamineValue
 
