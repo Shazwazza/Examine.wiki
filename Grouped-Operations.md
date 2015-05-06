@@ -1,6 +1,6 @@
 There's 3 'Grouped' methods: `GroupedAnd`, `GroupedOr`, `GroupedNot`. Each of these methods produces slightly different output due to the way boolean logic works.
 
-Each of these methods accepts 2 collections: IEnumerable<string> fields, IEnumerable<string> vals
+Each of these methods accepts 2 collections: `IEnumerable<string> fields`, `IEnumerable<string> vals`
 
 ## GroupedAnd
 
