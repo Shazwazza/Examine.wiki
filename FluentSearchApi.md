@@ -5,19 +5,16 @@ Examine offers a fluent search API which aims to make constructing complex searc
 An example of the fluent API in action is as follows:
 ```cs
 ISearchCriteria sc = ExamineManager.Instance.CreateSearchCriteria(
-	100 /* max record count */, 
-	IndexType.Content /* type of index to query */);
+     IndexType.Content /* type of index to query */);
 
 IBooleanOperation query = sc.NodeName("Examine").And().Range("createdDate", 
-	new DateTime(2010, 03, 21), 
-	// will match all nodes which have the name Examine created between the 21st and the 31st March 2010).
-	new DateTime(2010, 03, 31); 
+     new DateTime(2010, 03, 21), 
+     // will match all nodes which have the name Examine created between the 21st and the 31st March 2010).
+     new DateTime(2010, 03, 31); 
 
-IEnumerable<SearchResult> results = ExamineManager.Instance.Search(
-     // prepares the query to be handled by the searcher
-     query.Compile(),
-     //optional Max results parameter
-     100); 
+IEnumerable<SearchResult> results = ExamineManager.Instance.Search(     
+     query.Compile(), /* prepares the query to be handled by the searcher /*
+     100              /* optional max record count */); 
 ```
 
 ##Methods
