@@ -6,7 +6,9 @@ Index sets can also specify what data to store. This is done by filters by inclu
 
 ##Config
 
-The default index set config is simple, this has no filters, no field types, etc... this simply means that all of the data that you provide the index will be indexed as-is.
+You can see an [example of a configuration document in the sample web project](https://github.com/Shazwazza/Examine/blob/master/Projects/Examine.Web.Demo/Web.config#L11)
+
+The default index set config below is simple, this has no filters, no field types, etc... this simply means that all of the data that you provide the index will be indexed as-is.
 
 ```xml
   <ExamineLuceneIndexSets>
