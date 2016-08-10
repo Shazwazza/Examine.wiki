@@ -7,12 +7,17 @@ An example of the fluent API in action is as follows:
 ISearchCriteria sc = ExamineManager.Instance.CreateSearchCriteria(
 	100 /* max record count */, 
 	IndexType.Content /* type of index to query */);
+
 IBooleanOperation query = sc.NodeName("Examine").And().Range("createdDate", 
 	new DateTime(2010, 03, 21), 
 	// will match all nodes which have the name Examine created between the 21st and the 31st March 2010).
 	new DateTime(2010, 03, 31); 
-// prepares the query to be handled by the searcher
-IEnumerable<SearchResult> results = ExamineManager.Instance.Search(query.Compile()); 
+
+IEnumerable<SearchResult> results = ExamineManager.Instance.Search(
+     // prepares the query to be handled by the searcher
+     query.Compile(),
+     //optional Max results parameter
+     100); 
 ```
 
 ##Methods
