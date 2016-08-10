@@ -21,11 +21,12 @@ In many cases you might need to tell Examine what type of data is stored in the 
 Examine will be try to sort the values that are stored based on strings by default but if the field you have is not a string then the field type should be defined in config along with a flag telling Examine that this field is sortable by it's native format (this affects how it is stored in the index). For example in your index set definition you could have something like this to specify that `likes` are sortable and have a value type of `INT`:
 
 ```xml
-  <IndexSet SetName="documentationIndexSet" IndexPath="~/App_Data/TEMP/ExamineIndexes/documentation/">
+<IndexSet SetName="documentationIndexSet" IndexPath="~/App_Data/TEMP/ExamineIndexes/documentation/">
     <IndexUserFields>
       <add Name="doc"/>
       <add Name="likes" Type="INT" EnableSorting="true"/>
     </IndexUserFields>
+</IndexSet>
 ```
 
 Then when you are performing a sort operation during searching you use a special syntax to tell Examine that this is a typed field:
