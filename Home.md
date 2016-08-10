@@ -9,6 +9,6 @@ Examine allows you to index and search data easily and wraps the Lucene.Net inde
 * [Creating a Searcher](wiki/Searcher)
 * [Creating an Index Set](wiki/IndexSet)
 * [ExamineManager](wiki/ExamineManager)
-* [Fluent Search API](wiki/FluentSearchApi)
+* [Fluent Search API](wiki/FluentSearchApi) & [Sorting results](wiki/Sorting-results)
 * [Support for faceted search](wiki/Facets)
 * _For *UmbracoExamine* documentation see [url:http://our.umbraco.org/documentation/Reference/Searching/Examine/]_
