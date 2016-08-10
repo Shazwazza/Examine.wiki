@@ -5,9 +5,12 @@ Examine allows you to index and search data easily and wraps the Lucene.Net inde
 ###Documentation links
 * [Terminology](wiki/Terminology)
 * [Naming Conventions](wiki/NamingConventions)
-* [Creating an Indexer](wiki/Indexer)
-* [Creating a Searcher](wiki/Searcher)
 * [Creating an Index Set](wiki/IndexSet)
+     * Index sets are an index definition, what fields and field types are included in the index
+* [Creating an Indexer](wiki/Indexer)
+     * An indexer is the object that performs the indexing (writing) of values for an index set
+* [Creating a Searcher](wiki/Searcher)
+     * A searcher is the object that performs the searching (reading) of the values in an index set
 * [ExamineManager](wiki/ExamineManager)
 * [Fluent Search API](wiki/FluentSearchApi) & [Sorting results](wiki/Sorting-results)
 * [Support for faceted search](wiki/Facets)
