@@ -5,7 +5,7 @@ Examine offers a fluent search API which aims to make constructing complex searc
 An example of the fluent API in action is as follows:
 ```cs
 ISearchCriteria sc = ExamineManager.Instance.CreateSearchCriteria(
-     IndexType.Content /* type of index to query */);
+     IndexTypes.Content /* type of index to query */);
 
 IBooleanOperation query = sc.NodeName("Examine").And().Range("createdDate", 
      new DateTime(2010, 03, 21), 
