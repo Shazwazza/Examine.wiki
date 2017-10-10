@@ -1,4 +1,4 @@
-#Creating an Indexer
+# Creating an Indexer
 
 *[What is an indexer?](Terminology)*
 
@@ -16,7 +16,7 @@ which will provide all of the functionality for writing and working with the Luc
 
 It also has all the events which can/ should be used for the different points of the indexers life cycle.
 
-##Implementation
+## Implementation
 
 The methods that need to be implemented are:
 
@@ -35,7 +35,7 @@ Examine.LuceneEngine.Providers.SimpleDataIndexer
 
 You can use this implementation to index data from a specified data source so all you would need to do is declare a data source. The easiest way to see how this works and can be implemented is to downlaod the "Examine web application demo for custom db indexing" on the Downloads page.
 
-##Config
+## Config
 
 Once you've created your indexer implementation you'll need to add it to config:
 
