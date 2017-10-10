@@ -1,4 +1,5 @@
-#Examine Manager
+# Examine Manager
+
 _The Examine.ExamineManager is a singleton object which exposes all of the index and search providers which are registered in the configuration of the application_
 
 Accessing the singleton can be done easily like:
@@ -13,7 +14,7 @@ This returns an active instance of the ExamineManager which exposes operations s
 * Full collection of index & search providers
 * All indexing and searching methods
 	
-##Searching
+## Searching
 
 Important to note that the _Search_ methods on the ExamineManager will call the Search methods of the *default* search provider specified in config. If you want to search using a specified provider, you can retreive it from the _SearchProviderCollection_ (see example below).
 
@@ -44,7 +45,7 @@ Once you've customized the criteria with the Fluent API you can pass that criter
 ISearchResults Search(ISearchCriteria searchParameters);
 ```
 
-##Indexing
+## Indexing
 
 When calling the index methods on the `ExamineManager` it will call the same methods on every Indexer that is registered. If for some reason you require to only call the index methods on a particular provider then you can access the provider by name, for example:
 
