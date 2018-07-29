@@ -1,4 +1,4 @@
-#Naming conventions
+# Naming conventions
 
 It is important to note the naming conventions above. Your Indexer, Searcher and associated Index Set must all be named according to convention so that they match. With the above examples the naming conventions are:
 
