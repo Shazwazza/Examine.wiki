@@ -1,4 +1,4 @@
-#Fluent Search API
+# Fluent Search API
 
 Examine offers a fluent search API which aims to make constructing complex searches simple. The underlying API is determined by the provider implementation, with Examine just exposing the appropriate methods.
 
@@ -17,7 +17,7 @@ IEnumerable<SearchResult> results = ExamineManager.Instance.Search(
      100              /* optional max record count */); 
 ```
 
-##Methods
+## Methods
 
 The fluent API has the following methods:
 
@@ -29,7 +29,7 @@ Which can then be joined together using:
 
 See [Grouped Operations docs](Grouped-Operations) for details on the `Grouped` methods
 
-##ISearchCriteria
+## ISearchCriteria
 The ISearchCriteria interface is the real workhorse of the API, it’s the first interface you start with, and it’s the last interface you deal with. In fact, ISearchCriteria implements IQuery, meaning that all the query operations start here.
 
 In addition to query operations there are several additional properties for such as the maximum number of results and the type of data being searched.
@@ -46,10 +46,10 @@ What we’re doing here is requesting that our BaseSearchProvider creates an ins
 
 This data can/ should be then used by the search method to return what’s required.
 
-##IQuery
+## IQuery
 The IQuery interface is really the heart of the fluent API, it’s what you use to construct the search for your site. Since Examine is designed to be technology agnostic the methods which are exposed via IQuery are fairly generic. A lot of the concepts are borrowed from Lucene.Net, but they are fairly generic and should be viable for any searcher. IQuery contains the non-boolean methods listed above.
 
-##IExamineValue
+## IExamineValue
 
 You’ve probably noticed the IExamineValue parameter which is passable to a lot of the different methods, methods which take a string, but what is IExamineValue? 
 Well obviously it’s some-what provider dependent, so I’ll talk about it as part of Umbraco Examine, as that’s what I think most initial uptakers will want.
@@ -73,11 +73,11 @@ All of these return an IExamineValue (which UmbracoExamine internally handles), 
 I wont repeat what is said within the Lucene documentation, I suggest you read that to get an idea of what to use and when. 
 The only exceptions are Escape.
 
-###Escape
+### Escape
 
 If you’re wanting to search on multiple works together then Lucene requires them to be ‘escaped’, otherwise it’ll (generally) treat the space character as a break in the query. So if you wanted to search for Umbraco Rocks and didn’t escape it you’d match on both Umbraco and Rocks, where as when it’s escaped you’ll then match on the two words in sequence.
 
-##IBooleanOpeation
+## IBooleanOpeation
 
 IBooleanOperation allows your to join multiple IQuery methods together using:
 
@@ -97,7 +97,7 @@ ISearchCriteria Compile()
 The Compile method will then return an ISearchCriteria which you then pass into your searcher. It’s expected that this is the last method which is called and it’s meant to prepare all search queries for execution. 
 The reason we’re going with this rather than passing the IQuery into the Searcher is that it means we don’t have to have the max results/ etc into every IQuery instance, it’s not something that is relevant in that scope, so it’d just introduce code smell, and no one wants that.
 
-##Example:
+## Example:
 
 ```cs
 var sc = ExamineManager.Instance.CreateSearchCriteria();
