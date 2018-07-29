@@ -4,7 +4,7 @@ Each of these methods accepts 2 collections: `IEnumerable<string> fields`, `IEnu
 
 ## GroupedAnd
 
-#####Single field + single val, example:
+##### Single field + single val, example:
 
 `criteria.GroupedAnd(new[] { "id" }.ToList(), new[] { "1" });`
 
@@ -14,7 +14,7 @@ outputs:
 
 That one is pretty straight forward
 
-#####Multi field + single val, example:
+##### Multi field + single val, example:
 
 `criteria.GroupedAnd(new[] { "id", "parentID" }.ToList(), new[] { "1" });`
 
@@ -24,7 +24,7 @@ outputs:
 
 Cool, that makes sense
 
-#####Single field + multiple vals, example:
+##### Single field + multiple vals, example:
 
 `criteria.GroupedAnd(new[] { "id" }.ToList(), new[] { "1", "2", "3" });`
 
@@ -34,7 +34,7 @@ outputs:
 
 Huh? You will have noticed that it ignores the multiple values, that's because a field contain match all of those values, for example "id" cannot equal "1", "2" and "3" at the same time (that is what 'Or' is for)
 
-#####Multi field + equivalent number of vals, example:
+##### Multi field + equivalent number of vals, example:
 
 `criteria.GroupedAnd(new[] { "id", "parentID" }.ToList(), new[] { "1", "2" });`
 
@@ -44,7 +44,7 @@ outputs:
 
 Yup, i see what you did there
 
-#####Multi field + different number of vals, example:
+##### Multi field + different number of vals, example:
 
 `criteria.GroupedAnd(new[] { "id", "parentID" }.ToList(), new[] { "1", "2", "3" });`
 
@@ -56,7 +56,7 @@ Hrm, equals the same as before. That's because of the same reason as the single 
 
 ## GroupedOr
 
-#####Single field + single val, example:
+##### Single field + single val, example:
 
 `criteria.GroupedOr(new[] { "id" }.ToList(), new[] { "1" });`
 
@@ -66,7 +66,7 @@ outputs:
 
 That one is pretty straight forward
 
-#####Multi field + single val, example:
+##### Multi field + single val, example:
 
 `criteria.GroupedOr(new[] { "id", "parentID" }.ToList(), new[] { "1" });`
 
@@ -76,7 +76,7 @@ outputs:
 
 Cool, that makes sense
 
-#####Single field + multiple vals, example:
+##### Single field + multiple vals, example:
 
 `criteria.GroupedOr(new[] { "id" }.ToList(), new[] { "1", "2", "3" });`
 
@@ -86,7 +86,7 @@ outputs:
 
 Right, so that is different from the GroupedAnd result, and it makes sense since this searching for results where Id is *either* 1, 2 or 3.
 
-#####Multi field + equivalent number of vals, example:
+##### Multi field + equivalent number of vals, example:
 
 `criteria.GroupedOr(new[] { "id", "parentID" }.ToList(), new[] { "1", "2" });`
 
@@ -96,7 +96,7 @@ outputs:
 
 Ahh yes, it's again different from GroupedAnd because we're matching with 'Or', so where 'id' or 'parentID' equals 1 or 2.
 
-#####Multi field + different number of vals, example:
+##### Multi field + different number of vals, example:
 
 `criteria.GroupedOr(new[] { "id", "parentID" }.ToList(), new[] { "1", "2", "3" });`
 
@@ -118,7 +118,7 @@ Since that would force Lucene to lookup every single record and then reduce it (
 
 which would match all names with hello and then reduce them to ensure there's not a 'world' in the name. 
 
-#####Single field + single val, example:
+##### Single field + single val, example:
 
 `criteria.GroupedNot(new[] { "id" }.ToList(), new[] { "1" });`
 
@@ -128,7 +128,7 @@ outputs:
 
 That one is pretty straight forward but note the lack of the "+" before the braces which was there in both the GroupedAnd and the GroupedOr. That's because it doesn't really make sense, a 'Not' is more of a filter.
 
-#####Multi field + single val, example:
+##### Multi field + single val, example:
 
 `criteria.GroupedNot(new[] { "id", "parentID" }.ToList(), new[] { "1" });`
 
@@ -138,7 +138,7 @@ outputs:
 
 Cool, that makes sense
 
-#####Single field + multiple vals, example:
+##### Single field + multiple vals, example:
 
 `criteria.GroupedNot(new[] { "id" }.ToList(), new[] { "1", "2", "3" });`
 
@@ -148,7 +148,7 @@ outputs:
 
 Cool, that makes sense
 
-#####Multi field + equivalent number of vals, example:
+##### Multi field + equivalent number of vals, example:
 
 `criteria.GroupedNot(new[] { "id", "parentID" }.ToList(), new[] { "1", "2" });`
 
@@ -158,7 +158,7 @@ outputs:
 
 Very similar to the 'Or', it is just filtering out anything that has id or parentID equal to 1 or 2.
 
-#####Multi field + different number of vals, example:
+##### Multi field + different number of vals, example:
 
 `criteria.GroupedNot(new[] { "id", "parentID" }.ToList(), new[] { "1", "2", "3" });`
 
