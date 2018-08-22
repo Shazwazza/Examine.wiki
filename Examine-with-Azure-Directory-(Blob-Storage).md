@@ -12,22 +12,27 @@ There IS an already existing package called AzureDirectory but this is built onl
 
 ## To set this up
 
-You can get the Nuget package from here: https://ci.appveyor.com/project/Shandem/examine/build/artifacts
+You can get the Nuget packages from here: https://ci.appveyor.com/project/Shandem/examine/build/artifacts
 
 Or use the Nuget feed: https://ci.appveyor.com/nuget/examine-f73l6qv0oqfh (update your Nuget.config file with this)
 
 and then
 
-     Install-Package Examine.AzureDirectory -version 1.0.0-beta05 -Pre
+     Install-Package Examine -version 0.90.0-beta01 -Pre
+     Install-Package Examine.AzureDirectory -version 1.0.0-beta06 -Pre
 
 To activate it, you need to add these settings to your web.config
 
     <add key="examine:AzureStorageConnString" value="YOUR-STORAGE-CONNECTION-STRING" />
     <add key="examine:AzureStorageContainer" value="YOUR-CONTAINER-NAME" />
 
-Then this `directoryFactory` attribute needs to be added to each of your indexes in the `ExamineIndexProviders` section:
+On your **master** server, this `directoryFactory` attribute needs to be added to each of your indexes in the `ExamineIndexProviders` section:
 
     directoryFactory="Examine.AzureDirectory.AzureDirectoryFactory, Examine.AzureDirectory"
+
+On your **front-end/readonly/slave** servers, this `directoryFactory` attribute needs to be added to each of your indexes in the `ExamineIndexProviders` section:
+
+    directoryFactory="Examine.AzureDirectory.ReadOnlyAzureDirectoryFactory, Examine.AzureDirectory"
 
 For example:
 
