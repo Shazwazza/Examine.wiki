@@ -1,5 +1,7 @@
 _**This is alpha stuff!**_
 
+_During testing, please submit bug reports here: https://github.com/Shazwazza/Examine/issues/105_
+
 ## Overview
 
 Working with Lucene on Azure means that you need to host your Lucene files on the local fast drive (%temp%) since Lucene doesn't work well when it's read from a remote network drive which is how the storage works on Azure Web Apps. Examine has a few options to support working on the local fast drive with options like `SyncTempEnvDirectoryFactory`. When using Lucene on Azure it would be ideal to have the 'master' (write-only) index stored in Blob Storage. 
