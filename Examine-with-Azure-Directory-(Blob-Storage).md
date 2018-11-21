@@ -20,7 +20,7 @@ Or use the Nuget feed: https://ci.appveyor.com/nuget/examine-f73l6qv0oqfh (updat
 
 and then
 
-     Install-Package Examine -version 0.90.0-beta01 -Pre
+     Install-Package Examine -version 0.1.90-beta11 -Pre
      Install-Package Examine.AzureDirectory -version 1.0.0-beta07 -Pre
 
 To activate it, you need to add these settings to your web.config
