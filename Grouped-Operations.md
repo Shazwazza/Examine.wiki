@@ -6,53 +6,52 @@ Each of these methods accepts 2 collections: `IEnumerable<string> fields`, `IEnu
 
 ##### Single field + single val, example:
 
-`criteria.GroupedAnd(new[] { "id" }.ToList(), new[] { "1" });`
+`criteria.GroupedAnd(new[] { "name" }.ToList(), new[] { "hello" });`
 
 outputs:
 
-> +(+id:1)
+> +(+name:hello)
 
 That one is pretty straight forward
 
 ##### Multi field + single val, example:
 
-`criteria.GroupedAnd(new[] { "id", "parentID" }.ToList(), new[] { "1" });`
+`criteria.GroupedAnd(new[] { "name", "nodeTypeAlias" }.ToList(), new[] { "hello" });`
 
 outputs:
 
-> +(+id:1 +parentID:1)
+> +(+name:hello +nodeTypeAlias:hello)
 
 Cool, that makes sense
 
 ##### Single field + multiple vals, example:
 
-`criteria.GroupedAnd(new[] { "id" }.ToList(), new[] { "1", "2", "3" });`
+`criteria.GroupedAnd(new[] { "name" }.ToList(), new[] { "hello", "world", "lucene" });`
 
 outputs:
 
-> +(+id:1)
+> +(+name:hello +name:world +name:lucene)
 
-Huh? You will have noticed that it ignores the multiple values, that's because a field contain match all of those values, for example "id" cannot equal "1", "2" and "3" at the same time (that is what 'Or' is for)
+You might wonder how name can equal all of those at once? It's actually not going to match the exact word/phrase in that field but this is going to match a name that matches all three of these words and this would depend on the Analyzer you are using. For example if using Whitespace analyzer, this would match a name of "hello world earth, welcome to lucene"
 
 ##### Multi field + equivalent number of vals, example:
 
-`criteria.GroupedAnd(new[] { "id", "parentID" }.ToList(), new[] { "1", "2" });`
+`criteria.GroupedAnd(new[] { "name", "nodeTypeAlias" }.ToList(), new[] { "hello", "world" });`
 
 outputs:
 
-> +(+id:1 +parentID:2)
+> +(+name:hello +nodeTypeAlias:world)
 
-Yup, i see what you did there
+Since the arrays match length, it will correspond the name/value pairs.
 
 ##### Multi field + different number of vals, example:
 
-`criteria.GroupedAnd(new[] { "id", "parentID" }.ToList(), new[] { "1", "2", "3" });`
+`criteria.GroupedAnd(new[] { "name", "nodeTypeAlias" }.ToList(), new[] { "hello", "world", "lucene" });`
 
 outputs:
 
-> +(+id:1 +parentID:2)
+> +(+name:hello +name:world +name:lucene +nodeTypeAlias:hello +nodeTypeAlias:world +nodeTypeAlias:lucene)
 
-Hrm, equals the same as before. That's because of the same reason as the single field with multiple values, a field cannot equal 2 things at the same time.
 
 ## GroupedOr
 
@@ -84,7 +83,7 @@ outputs:
 
 > +(id:1 id:2 id:3)
 
-Right, so that is different from the GroupedAnd result, and it makes sense since this searching for results where Id is *either* 1, 2 or 3.
+Still making sense
 
 ##### Multi field + equivalent number of vals, example:
 
@@ -94,7 +93,7 @@ outputs:
 
 > +(id:1 id:2 parentID:1 parentID:2)
 
-Ahh yes, it's again different from GroupedAnd because we're matching with 'Or', so where 'id' or 'parentID' equals 1 or 2.
+Just like AND is matching the key/value pairs since the array lengths are equal
 
 ##### Multi field + different number of vals, example:
 
