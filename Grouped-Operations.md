@@ -93,7 +93,7 @@ outputs:
 
 > +(id:1 id:2 parentID:1 parentID:2)
 
-Just like AND is matching the key/value pairs since the array lengths are equal
+Unlike AND, this is matching all combinations whereas AND matches the key/value pairs if the array lengths are the same
 
 ##### Multi field + different number of vals, example:
 
