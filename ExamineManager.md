@@ -53,7 +53,7 @@ When calling the index methods on the `ExamineManager` it will call the same met
 var externalIndexer = ExamineManager.Instance.IndexProviderCollection["ExternalIndexer"];
 ```
 
-The indexing methds available are:
+The indexing methods available are:
 
 ```cs
 void DeleteFromIndex(string nodeId);
