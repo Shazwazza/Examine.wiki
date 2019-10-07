@@ -54,7 +54,7 @@ The IQuery interface is really the heart of the fluent API, it’s what you use 
 You’ve probably noticed the IExamineValue parameter which is passable to a lot of the different methods, methods which take a string, but what is IExamineValue? 
 Well obviously it’s some-what provider dependent, so I’ll talk about it as part of Umbraco Examine, as that’s what I think most initial uptakers will want.
 
-Because Lucene supports several different [term modifiers|http://lucene.apache.org/java/2_3_2/queryparsersyntax.html#Term Modifiers] for text we decided it would be great to have those exposed in the API for people to leverage. For this we’ve got a series of string extension methods which reside in the namespace
+Because Lucene supports several different [term modifiers](http://lucene.apache.org/java/2_3_2/queryparsersyntax.html#Term Modifiers) for text we decided it would be great to have those exposed in the API for people to leverage. For this we’ve got a series of string extension methods which reside in the namespace
 
 ```cs
 UmbracoExamine.SearchCriteria
