@@ -1,6 +1,6 @@
 ## Overview
 
-_(currently not supporting Examine 1.0.0 yet))
+_(currently not supporting Examine 1.0.0 yet)_
 
 The purpose of this library is for load balancing in Azure.
 
