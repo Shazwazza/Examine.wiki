@@ -15,4 +15,4 @@ Examine allows you to index and search data easily and wraps the Lucene.Net inde
      * The Examine.ExamineManager is a the object which exposes all of the index and search providers which are registered in the application, it is the starting point for using the Examine APIs
 * [Fluent Search API](wiki/FluentSearchApi) & [Sorting results](wiki/Sorting-results)
 * [Support for faceted search](wiki/Facets)
-* _For *UmbracoExamine* documentation see [url:http://our.umbraco.org/documentation/Reference/Searching/Examine/]_
+* _For *UmbracoExamine* documentation see [http://our.umbraco.org/documentation/Reference/Searching/Examine/](http://our.umbraco.org/documentation/Reference/Searching/Examine/)_
