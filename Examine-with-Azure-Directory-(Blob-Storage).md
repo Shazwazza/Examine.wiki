@@ -1,8 +1,8 @@
-_**This is alpha stuff!**_
-
-_During testing, please submit bug reports here: https://github.com/Shazwazza/Examine/issues/105_
-
 ## Overview
+
+_(currently not supporting Examine 1.0.0 yet))
+
+The purpose of this library is for load balancing in Azure.
 
 Working with Lucene on Azure means that you need to host your Lucene files on the local fast drive (%temp%) since Lucene doesn't work well when it's read from a remote network drive which is how the storage works on Azure Web Apps. Examine has a few options to support working on the local fast drive with options like `SyncTempEnvDirectoryFactory`. When using Lucene on Azure it would be ideal to have the 'master' (write-only) index stored in Blob Storage. 
 
@@ -12,16 +12,11 @@ In order for this to work however it means that only a single worker can ever wr
 
 There IS an already existing package called AzureDirectory but this is built only for Lucene 3.x not Lucene 2.9. I have contributed to the original project and have also found some bugs with it. Examine's version of AzureDirectory is a port of the original code but brought up to date with various bug fixes and built against 2.9. Examine's version also only implements simple file directory locking and not a native FS file lock which the original AzureDirectory attempts to do by using Blob leases. The simple file directory locking works fine (at least with Umbraco) because it is guaranteed that only a single process is ever writing to the index at one time.
 
-## To set this up
+## Installation
 
-You can get the Nuget packages from here: https://ci.appveyor.com/project/Shandem/examine/build/artifacts
+The nuget package for this can be found https://www.nuget.org/packages/Examine.AzureDirectory
 
-Or use the Nuget feed: https://ci.appveyor.com/nuget/examine-f73l6qv0oqfh (update your Nuget.config file with this)
-
-and then
-
-     Install-Package Examine -version 0.1.90-beta11 -Pre
-     Install-Package Examine.AzureDirectory -version 1.0.0-beta07 -Pre
+     Install-Package Examine.AzureDirectory
 
 To activate it, you need to add these settings to your web.config
 
@@ -39,9 +34,3 @@ On your **front-end/readonly/slave** servers, this `directoryFactory` attribute 
 For example:
 
     <add name="InternalIndexer" directoryFactory="Examine.AzureDirectory.AzureDirectoryFactory, Examine.AzureDirectory"/>
-
-## Warning/Disclaimer!
-
-I have this running in production but on a small site that doesn't get a lot of updates. I have not tested this in a Load Balanced environment! 
-
-... I would love it if someone could test this out though :)
