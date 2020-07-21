@@ -1,3 +1,14 @@
+__*** This is Legacy documentation *** here's the links to the current docs:__
+
+_**Tip**: There are many unit tests in the source code that can be used as Examples of how to do things. There is also a test web project that has plenty of examples of how to configure indexes and search them._
+
+* [Indexing](https://shazwazza.github.io/Examine/indexing)
+* [Configuration](https://shazwazza.github.io/Examine/configuration)
+* [Searching](https://shazwazza.github.io/Examine/searching)
+* [Sorting](https://shazwazza.github.io/Examine/sorting)
+
+---
+
 # Fluent Search API
 
 Examine offers a fluent search API which aims to make constructing complex searches simple. The underlying API is determined by the provider implementation, with Examine just exposing the appropriate methods.
