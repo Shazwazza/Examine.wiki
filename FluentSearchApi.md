@@ -78,7 +78,8 @@ So once you add a using statement for that you’ll have the following extension
 * public static IExamineValue Fuzzy(this string s, double fuzzieness)
 * public static IExamineValue Boost(this string s, double boost)
 * public static IExamineValue Proximity(this string s, double proximity)
-* public static IExamineValue Excape(this string s)
+* public static IExamineValue Escape(this string s)
+
 All of these return an IExamineValue (which UmbracoExamine internally handles), and it tells Lucene.Net how to handle the term modifier you required.
 
 I wont repeat what is said within the Lucene documentation, I suggest you read that to get an idea of what to use and when. 
