@@ -75,7 +75,7 @@ So once you add a using statement for that you’ll have the following extension
 * public static IExamineValue SingleCharacterWildcard(this string s)
 * public static IExamineValue MultipleCharacterWildcard(this string s)
 * public static IExamineValue Fuzzy(this string s)
-* public static IExamineValue Fuzzy(this string s, double fuzzieness)
+* public static IExamineValue Fuzzy(this string s, double fuzziness)
 * public static IExamineValue Boost(this string s, double boost)
 * public static IExamineValue Proximity(this string s, double proximity)
 * public static IExamineValue Escape(this string s)
@@ -87,9 +87,9 @@ The only exceptions are Escape.
 
 ### Escape
 
-If you’re wanting to search on multiple works together then Lucene requires them to be ‘escaped’, otherwise it’ll (generally) treat the space character as a break in the query. So if you wanted to search for Umbraco Rocks and didn’t escape it you’d match on both Umbraco and Rocks, where as when it’s escaped you’ll then match on the two words in sequence.
+If you’re wanting to search on multiple words together then Lucene requires them to be ‘escaped’, otherwise it’ll (generally) treat the space character as a break in the query. So if you wanted to search for Umbraco Rocks and didn’t escape it you’d match on both Umbraco and Rocks, where as when it’s escaped you’ll then match on the two words in sequence.
 
-## IBooleanOpeation
+## IBooleanOperation
 
 IBooleanOperation allows your to join multiple IQuery methods together using:
 
